@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkpoint: a cooking call for Daniel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="phone">
+
+  <section id="view-home" class="view">
+    <div class="avatar" aria-hidden="true">CP</div>
+    <h1>Checkpoint</h1>
+    <p class="tag">A cooking helper that phones you and talks you through the meal.</p>
+    <div class="card">
+      <h2>Daniel's setup <span class="small">(done once)</span></h2>
+      <dl>
+        <dt>Usual breakfast time</dt><dd>7:30 am</dd>
+        <dt>Saved recipe</dt><dd>Scrambled eggs and toast</dd>
+        <dt>Calls</dt><dd>Daniel's phone</dd>
+      </dl>
+    </div>
+    <button id="btn-start" class="big primary">Demo: it's 7:30 am. Ring Daniel.</button>
+    <p class="hint">Checkpoint is a voice-only phone call. This page plays that call in your browser so you can try it. Allow the microphone when asked, and turn your sound up.</p>
+  </section>
+
+  <section id="view-ring" class="view" hidden>
+    <div class="avatar pulse" aria-hidden="true">CP</div>
+    <h1>Checkpoint</h1>
+    <p class="status" id="ring-label" role="status">Incoming call</p>
+    <div class="row">
+      <button id="btn-decline" class="big danger">Decline</button>
+      <button id="btn-answer" class="big go">Answer</button>
+    </div>
+  </section>
+
+  <section id="view-call" class="view" hidden>
+    <div class="avatar small-avatar" aria-hidden="true">CP</div>
+    <p class="status"><strong>Checkpoint</strong> <span id="clock" aria-label="Call time">0:00</span></p>
+    <div class="captions" id="captions" role="log" aria-live="polite" aria-label="Call captions">
+      <p class="cap-them" id="cap-them"></p>
+      <p class="cap-you" id="cap-you"></p>
+    </div>
+    <p class="mic" id="mic" role="status"><span class="dot" aria-hidden="true"></span><span id="mic-text">Connecting</span></p>
+    <button id="btn-hangup" class="big danger wide">Hang up</button>
+  </section>
+
+  <section id="view-between" class="view" hidden>
+    <div class="avatar idle" aria-hidden="true">CP</div>
+    <h1 id="between-title">Call ended</h1>
+    <p class="status" id="between-text" role="status"></p>
+    <p class="count" id="between-count" aria-live="off"></p>
+    <button id="btn-skip" class="big primary">Skip ahead (demo)</button>
+  </section>
+
+  <section id="view-end" class="view" hidden>
+    <div class="avatar idle" aria-hidden="true">CP</div>
+    <h1 id="end-title">All done</h1>
+    <p class="status" id="end-text"></p>
+    <div class="card"><h2>What happened</h2><ol id="log"></ol></div>
+    <button id="btn-restart" class="big primary">Start over</button>
+  </section>
+
+</main>
+
+<details class="demo" open>
+  <summary>Demo tools (not part of Daniel's call)</summary>
+  <p class="small" id="ai-status">Checking AI status…</p>
+  <form id="type-form" class="typebox">
+    <label for="type-input">Type what Daniel says</label>
+    <div class="row-tight">
+      <input id="type-input" autocomplete="off" placeholder="for example: next">
+      <button class="small-btn" type="submit">Send</button>
+    </div>
+  </form>
+  <div class="chips" id="chips" aria-label="Quick replies"></div>
+  <div class="opts">
+    <label><input type="checkbox" id="opt-fast" checked> Demo speed (timers and callbacks shortened)</label>
+    <label><input type="checkbox" id="opt-mic" checked> Listen with the microphone</label>
+    <label><input type="checkbox" id="opt-voice" checked> Speak out loud</label>
+    <label>Voice <select id="opt-voice-pick"></select></label>
+  </div>
+</details>
+
+<script src="app.js"></script>
+</body>
+</html>
